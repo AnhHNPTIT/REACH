@@ -1,0 +1,128 @@
+\documentclass{article}
+
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{float}
+
+\title{Problem Statement and Goals\\\progname}
+
+\author{\authname}
+
+\date{}
+
+\input{../Comments}
+\input{../Common}
+
+\begin{document}
+
+\maketitle
+
+\begin{table}[hp]
+\caption{Revision History} \label{TblRevisionHistory}
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+\textbf{Date} & \textbf{Developer(s)} & \textbf{Change}\\
+\midrule
+2023-09-23 & Alan Scott & Added goals and stretch goals\\
+2023-09-24 & Alan Scott & Added additional stretch goal \\
+2023-09-24 & Aamina Hussain & Added problem statement \\
+2023-09-25 & Alan Scott & Updated goals based on meeting with supervisor \\
+2023-09-25 & Aamina Hussain & Updated problem statement after meeting with supervisor \\
+2023-09-25 & Alan Scott & Removed some goals that were better suited as non-functional requirements \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Problem Statement}
+
+% \wss{You should check your problem statement with the
+% \href{https://github.com/smiths/capTemplate/blob/main/docs/Checklists/ProbState-Checklist.pdf}
+% {problem statement checklist}.}
+% \wss{You can change the section headings, as long as you include the required information.}
+
+\subsection{Problem}
+Clinical trials are a great opportunity for people to access alternate forms of treatment when they do not benefit 
+from conventional or readily available treatment options. However, not many of these patients are able to take part 
+in these clinical trials. This is mostly due to there being no direct path or connection between the researchers, patients, 
+and healthcare providers. The lack of connection makes it difficult for patients to learn about possible trials they could 
+qualify for, while also making it difficult for practitioners to find patients to take part in their studies.
+
+\subsection{Proposed Solution}
+Our team, Reach, proposes to solve this problem by developing a web application, REACH, that will be accessible by both patients 
+and clinicians. REACH will use existing repositories of active research studies, allowing patients to have better access to open 
+clinical trials. It will match patients to studies they are eligible for based on general information the patient or their clinician 
+provides. As a result, it will be easier for practitioners to find potential participants for their studies.
+
+\subsection{Inputs and Outputs}
+
+% \wss{Characterize the problem in terms of ``high level'' inputs and outputs.  
+% Use abstraction so that you can avoid details.}
+Inputs:
+\begin{itemize}
+    \item Requirements and constraints of active research studies
+    \item Participants' necessary medical and demographic information
+\end{itemize}
+
+\noindent Outputs:
+\begin{itemize}
+    \item A match between the participant and the studies they are eligible for, if any
+    \item Links to the full details of each matched study
+    \item Contact information of the lead researcher of each matched study
+    \item A message that expresses interest in the study (to be sent to the lead researcher if the patient is interested)
+    \item An analysis of which demographic of patients are more interested in taking part in a clinical trial
+\end{itemize}
+
+\subsection{Stakeholders}
+\begin{itemize}
+    \item People who wish to take part in a clinical trial
+	\item Practitioners/researchers who need to find potential participants to take part in their clinical trial/research studies
+	\item Healthcare providers who would like their patients to have the opportunity to take part in a clinical trial if they are not benefitting from conventional treatment options
+    \item Dr. Terence Ho and Dr. Ciaran Scallan (project supervisors)
+\end{itemize}
+
+\subsection{Environment}
+Software: A web application with a user-friendly interface that can be accessed by both participants and clinicians.\\
+\\
+Hardware: A computer or smartphone that the user can use to access the web application.
+
+% \wss{Hardware and software}
+
+\section{Goals}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{| p{3cm} | p{5cm} | p{5cm} |}
+\hline
+Goal & Explanation & Importance \\
+\hline  \hline
+Data Collection & The system should collect personal and medical information from the client. This data will be stored in a remote repository. & The collection of data from the patient will allow the application to effectively match the patient with the most appropriate studies. \\
+\hline
+Reliant on Existing Repositories & The application should pull the details of studies from an existing repository of studies. & Since the application does not contain the studies themselves, the studies will need to be pulled from an external repository. \\
+\hline
+Remote Access & Users should be able to access the application through a web application over the internet, regardless of location. & Making the application readily available to the end users over the internet will maximize the accessibility of the application and improves the end user experience. \\
+\hline
+Multiple Views & There should be different views for the application interface depending on the user group to which a user belongs. & Patients and clinicians will have different uses for the application, and will therefore need separate views for their differing use cases. \\
+\hline
+
+\end{tabular}
+\end{table}
+
+\section{Stretch Goals}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{| p{3cm} | p{5cm} | p{5cm} |}
+\hline
+Goal & Explanation & Reasoning \\
+\hline  \hline
+Expanded Search & The application should allow users to search for studies from multiple repositories. & The application should be scalable to include other repositories to pull studies from additional or external sources. \\
+\hline
+System Availability & The system should be virtually always available to the end users. & Maximizing uptime will make the system more accessible to users and increase the quality of the end user experience. \\
+\hline
+Notifications & The application should be able to send email reminders to patients. & Email reminders will ensure that patients do not miss their appointments, and that studies are not missing patients. \\
+\hline
+
+\end{tabular}
+\end{table}
+
+\end{document}

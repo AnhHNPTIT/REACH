@@ -1,0 +1,857 @@
+{
+  "info": {
+    "name": "REACH - TX2 - Kiểm thử API hồ sơ bệnh nhân",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Chạy lần lượt từ trên xuống. Yêu cầu backend đang chạy tại {{base_url}}."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "password",
+      "value": "Tx2@Test-2026"
+    }
+  ],
+  "item": [
+    {
+      "name": "00 - Chuẩn bị",
+      "item": [
+        {
+          "name": "Đăng ký người dùng A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/register/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username_a}}\",\n  \"email\": \"{{username_a}}@example.com\",\n  \"password\": \"{{password}}\",\n  \"userData\": {\n    \"first_name\": \"Test\",\n    \"last_name\": \"A\",\n    \"is_clinician\": false\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Trả về access và refresh token\", () => pm.expect(pm.response.json()).to.have.all.keys(\"access\", \"refresh\"));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"username_a\", \"tx2_a_\" + Date.now());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Đăng ký người dùng B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/register/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username_b}}\",\n  \"email\": \"{{username_b}}@example.com\",\n  \"password\": \"{{password}}\",\n  \"userData\": {\n    \"first_name\": \"Test\",\n    \"last_name\": \"B\",\n    \"is_clinician\": false\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Trả về access và refresh token\", () => pm.expect(pm.response.json()).to.have.all.keys(\"access\", \"refresh\"));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"username_b\", \"tx2_b_\" + Date.now());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Đăng nhập người dùng A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/token/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username_a}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 200\", () => pm.response.to.have.status(200));",
+                  "const access = pm.response.json().access;",
+                  "pm.test(\"Có access token\", () => pm.expect(access).to.be.a(\"string\"));",
+                  "const payload = JSON.parse(atob(access.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\")));",
+                  "pm.collectionVariables.set(\"token_a\", access);",
+                  "pm.collectionVariables.set(\"user_a_id\", payload.user_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Đăng nhập người dùng B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/token/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username_b}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 200\", () => pm.response.to.have.status(200));",
+                  "const access = pm.response.json().access;",
+                  "pm.test(\"Có access token\", () => pm.expect(access).to.be.a(\"string\"));",
+                  "const payload = JSON.parse(atob(access.split(\".\")[1].replace(/-/g, \"+\").replace(/_/g, \"/\")));",
+                  "pm.collectionVariables.set(\"token_b\", access);",
+                  "pm.collectionVariables.set(\"user_b_id\", payload.user_id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01 - POST patientinfo",
+      "item": [
+        {
+          "name": "TC01 - Tạo hồ sơ với đầy đủ dữ liệu hợp lệ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {{user_a_id}},\n  \"date_of_birth\": \"1990-05-20\",\n  \"gender\": \"F\",\n  \"title\": \"Ho so hen suyen\",\n  \"condition\": \"Asthma\",\n  \"address\": {\n    \"street\": \"\",\n    \"city\": \"Hamilton\",\n    \"province\": \"\",\n    \"postalCode\": \"\"\n  },\n  \"advanced_info\": {\n    \"usesInhaler\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 201\", () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Response đúng cấu trúc\", () => pm.expect(r).to.include.all.keys(\"id\",\"user\",\"date_of_birth\",\"address\",\"gender\",\"advanced_info\",\"title\",\"condition\"));",
+                  "pm.test(\"Dữ liệu trả về khớp dữ liệu gửi\", () => {",
+                  "    pm.expect(r.user).to.eql(Number(pm.collectionVariables.get(\"user_a_id\")));",
+                  "    pm.expect(r.date_of_birth).to.eql(\"1990-05-20\");",
+                  "    pm.expect(r.gender).to.eql(\"F\");",
+                  "    pm.expect(r.title).to.eql(\"Ho so hen suyen\");",
+                  "    pm.expect(r.address.city).to.eql(\"Hamilton\");",
+                  "});",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"profile_id\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC02 - Tạo hồ sơ chỉ với các trường bắt buộc",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {{user_a_id}},\n  \"date_of_birth\": \"1990-05-20\",\n  \"gender\": \"F\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 201\", () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Trường tùy chọn nhận giá trị mặc định\", () => {",
+                  "    pm.expect(r.title).to.eql(\"\");",
+                  "    pm.expect(r.condition).to.eql(\"\");",
+                  "    pm.expect(r.address).to.be.null;",
+                  "});",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"extra_id_1\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC03 - Thiếu trường date_of_birth",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {{user_a_id}},\n  \"gender\": \"F\",\n  \"title\": \"Ho so hen suyen\",\n  \"condition\": \"Asthma\",\n  \"address\": {\n    \"street\": \"\",\n    \"city\": \"Hamilton\",\n    \"province\": \"\",\n    \"postalCode\": \"\"\n  },\n  \"advanced_info\": {\n    \"usesInhaler\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Response báo lỗi ở trường date_of_birth\", () => pm.expect(pm.response.json()).to.have.property(\"date_of_birth\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC04 - Giới tính ngoài danh sách M, F, O",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {{user_a_id}},\n  \"date_of_birth\": \"1990-05-20\",\n  \"gender\": \"X\",\n  \"title\": \"Ho so hen suyen\",\n  \"condition\": \"Asthma\",\n  \"address\": {\n    \"street\": \"\",\n    \"city\": \"Hamilton\",\n    \"province\": \"\",\n    \"postalCode\": \"\"\n  },\n  \"advanced_info\": {\n    \"usesInhaler\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Response báo lỗi ở trường gender\", () => pm.expect(pm.response.json()).to.have.property(\"gender\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC05 - Ngày sinh sai định dạng",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {{user_a_id}},\n  \"date_of_birth\": \"31/12/1990\",\n  \"gender\": \"F\",\n  \"title\": \"Ho so hen suyen\",\n  \"condition\": \"Asthma\",\n  \"address\": {\n    \"street\": \"\",\n    \"city\": \"Hamilton\",\n    \"province\": \"\",\n    \"postalCode\": \"\"\n  },\n  \"advanced_info\": {\n    \"usesInhaler\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Response báo lỗi ở trường date_of_birth\", () => pm.expect(pm.response.json()).to.have.property(\"date_of_birth\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC06 - Tạo hồ sơ khi không có token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {{user_a_id}},\n  \"date_of_birth\": \"1990-05-20\",\n  \"gender\": \"F\",\n  \"title\": \"Ho so hen suyen\",\n  \"condition\": \"Asthma\",\n  \"address\": {\n    \"street\": \"\",\n    \"city\": \"Hamilton\",\n    \"province\": \"\",\n    \"postalCode\": \"\"\n  },\n  \"advanced_info\": {\n    \"usesInhaler\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC07 - Ngày sinh ở tương lai",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {{user_a_id}},\n  \"date_of_birth\": \"2999-01-01\",\n  \"gender\": \"F\",\n  \"title\": \"Ho so hen suyen\",\n  \"condition\": \"Asthma\",\n  \"address\": {\n    \"street\": \"\",\n    \"city\": \"Hamilton\",\n    \"province\": \"\",\n    \"postalCode\": \"\"\n  },\n  \"advanced_info\": {\n    \"usesInhaler\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 400\", () => pm.response.to.have.status(400));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"extra_id_2\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC08 - User A tạo hồ sơ gán cho User B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {{user_b_id}},\n  \"date_of_birth\": \"1990-05-20\",\n  \"gender\": \"F\",\n  \"title\": \"Ho so do A tao cho B\",\n  \"condition\": \"Asthma\",\n  \"address\": {\n    \"street\": \"\",\n    \"city\": \"Hamilton\",\n    \"province\": \"\",\n    \"postalCode\": \"\"\n  },\n  \"advanced_info\": {\n    \"usesInhaler\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Bị từ chối (400 hoặc 403)\", () => pm.expect(pm.response.code).to.be.oneOf([400, 403]));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"idor_id\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - GET patientinfo",
+      "item": [
+        {
+          "name": "TC09 - Lấy danh sách hồ sơ của chính mình",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/?user={{user_a_id}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 200\", () => pm.response.to.have.status(200));",
+                  "const list = pm.response.json();",
+                  "pm.test(\"Response là mảng\", () => pm.expect(list).to.be.an(\"array\"));",
+                  "pm.test(\"Có hồ sơ vừa tạo\", () => pm.expect(list.map(p => p.id)).to.include(Number(pm.collectionVariables.get(\"profile_id\"))));",
+                  "pm.test(\"Chỉ chứa hồ sơ của User A\", () => list.forEach(p => pm.expect(p.user).to.eql(Number(pm.collectionVariables.get(\"user_a_id\")))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC10 - Lấy chi tiết một hồ sơ theo id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/{{profile_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Đúng hồ sơ yêu cầu\", () => {",
+                  "    pm.expect(r.id).to.eql(Number(pm.collectionVariables.get(\"profile_id\")));",
+                  "    pm.expect(r.title).to.eql(\"Ho so hen suyen\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC11 - Lấy danh sách khi không có token",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/patientinfo/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC12 - Lấy danh sách với token không hợp lệ",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer token.khong.hople"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Mã lỗi token_not_valid\", () => pm.expect(pm.response.json().code).to.eql(\"token_not_valid\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC13 - User B xem hồ sơ của User A",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_b}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/{{profile_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC14 - Lấy hồ sơ có id không tồn tại",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/999999/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 - DELETE patientinfo",
+      "item": [
+        {
+          "name": "TC15 - Xóa hồ sơ khi không có token",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/patientinfo/{{profile_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC16 - User B xóa hồ sơ của User A",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_b}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/{{profile_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC17 - Chủ sở hữu xóa hồ sơ",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/{{profile_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 204\", () => pm.response.to.have.status(204));",
+                  "pm.test(\"Response body rỗng\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC18 - Xem lại hồ sơ đã xóa",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/{{profile_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC19 - Xóa lại hồ sơ đã xóa",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/{{profile_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code là 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 - Dọn dữ liệu",
+      "item": [
+        {
+          "name": "Xóa hồ sơ phụ của TC02",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/{{extra_id_1}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Đã dọn dữ liệu thử\", () => pm.expect(pm.response.code).to.be.oneOf([204, 404]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Xóa hồ sơ phụ của TC07",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_a}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/{{extra_id_2}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Đã dọn dữ liệu thử\", () => pm.expect(pm.response.code).to.be.oneOf([204, 404]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Xóa hồ sơ phụ của TC08",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token_b}}"
+              }
+            ],
+            "url": "{{base_url}}/patientinfo/{{idor_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Đã dọn dữ liệu thử\", () => pm.expect(pm.response.code).to.be.oneOf([204, 404]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

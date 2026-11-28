@@ -1,0 +1,504 @@
+\documentclass[12pt, titlepage]{article}
+
+\usepackage{fullpage}
+\usepackage[round]{natbib}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    citecolor=blue,
+    filecolor=black,
+    linkcolor=red,
+    urlcolor=blue
+}
+
+\input{../../Comments}
+\input{../../Common}
+
+\newcounter{acnum}
+\newcommand{\actheacnum}{AC\theacnum}
+\newcommand{\acref}[1]{AC\ref{#1}}
+
+\newcounter{ucnum}
+\newcommand{\uctheucnum}{UC\theucnum}
+\newcommand{\uref}[1]{UC\ref{#1}}
+
+\newcounter{mnum}
+\newcommand{\mthemnum}{M\themnum}
+\newcommand{\mref}[1]{M\ref{#1}}
+\graphicspath{ {./images/} }
+
+\begin{document}
+
+\title{Module Guide for REACH} 
+\author{\authname}
+\date{\today}
+
+\maketitle
+
+\pagenumbering{roman}
+
+\section{Revision History}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}X}
+\toprule {\bf Date} & {\bf Version} & {\bf Notes}\\
+\midrule
+01/16/24 & 1.0 & Add module decomposition \\
+01/16/24 & 1.1 & Add module descriptions for hardware hiding modules\\
+01/17/24 & 1.2 & Add module descriptions for behaviour hiding/decision hiding modules, and uses diagram\\
+01/17/24 & 1.3 & Finalize/cleanup module guide\\
+04/04/2024 & 1.4 & Update module guide to match current state of the project\\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+\section{Reference Material}
+
+This section records information for easy reference.
+
+\subsection{Abbreviations and Acronyms}
+
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l l} 
+  \toprule		
+  \textbf{symbol} & \textbf{description}\\
+  \midrule 
+  AC & Anticipated Change\\
+  DAG & Directed Acyclic Graph \\
+  M & Module \\
+  MG & Module Guide \\
+  OS & Operating System \\
+  FR & Functional Requirement\\
+  SRS & Software Requirements Specification\\
+  \progname & Explanation of program name\\
+  UC & Unlikely Change \\
+  \bottomrule
+\end{tabular}\\
+
+\newpage
+
+\tableofcontents
+
+\listoftables
+
+\listoffigures
+
+\newpage
+
+\pagenumbering{arabic}
+
+\section{Introduction}
+
+Decomposing a system into modules is a commonly accepted approach to developing
+software.  A module is a work assignment for a programmer or programming
+team~\citep{ParnasEtAl1984}.  We advocate a decomposition
+based on the principle of information hiding~\citep{Parnas1972a}.  This
+principle supports design for change, because the ``secrets'' that each module
+hides represent likely future changes.  Design for change is valuable in SC,
+where modifications are frequent, especially during initial development as the
+solution space is explored.  
+
+Our design follows the rules layed out by \citet{ParnasEtAl1984}, as follows:
+\begin{itemize}
+\item System details that are likely to change independently should be the
+  secrets of separate modules.
+\item Each data structure is implemented in only one module.
+\item Any other program that requires information stored in a module's data
+  structures must obtain it by calling access programs belonging to that module.
+\end{itemize}
+
+After completing the first stage of the design, the Software Requirements
+Specification (SRS), the Module Guide (MG) is developed~\citep{ParnasEtAl1984}. The MG
+specifies the modular structure of the system and is intended to allow both
+designers and maintainers to easily identify the parts of the software.  The
+potential readers of this document are as follows:
+
+\begin{itemize}
+\item New project members: This document can be a guide for a new project member
+  to easily understand the overall structure and quickly find the
+  relevant modules they are searching for.
+\item Maintainers: The hierarchical structure of the module guide improves the
+  maintainers' understanding when they need to make changes to the system. It is
+  important for a maintainer to update the relevant sections of the document
+  after changes have been made.
+\item Designers: Once the module guide has been written, it can be used to
+  check for consistency, feasibility, and flexibility. Designers can verify the
+  system in various ways, such as consistency among modules, feasibility of the
+  decomposition, and flexibility of the design.
+\end{itemize}
+
+The rest of the document is organized as follows. Section
+\ref{SecChange} lists the anticipated and unlikely changes of the software
+requirements. Section \ref{SecMH} summarizes the module decomposition that
+was constructed according to the likely changes. Section \ref{SecConnection}
+specifies the connections between the software requirements and the
+modules. Section \ref{SecMD} gives a detailed description of the
+modules. Section \ref{SecTM} includes two traceability matrices. One checks
+the completeness of the design against the requirements provided in the SRS. The
+other shows the relation between anticipated changes and the modules. Section
+\ref{SecUse} describes the use relation between modules.
+
+\section{Anticipated and Unlikely Changes} \label{SecChange}
+
+This section lists possible changes to the system. According to the likeliness
+of the change, the possible changes are classified into two
+categories. Anticipated changes are listed in Section \ref{SecAchange}, and
+unlikely changes are listed in Section \ref{SecUchange}.
+
+\subsection{Anticipated Changes} \label{SecAchange}
+
+Anticipated changes are the source of the information that is to be hidden
+inside the modules. Ideally, changing one of the anticipated changes will only
+require changing the one module that hides the associated decision. The approach
+adapted here is called design for
+change.
+
+\begin{description}
+\item[\refstepcounter{acnum} \actheacnum:] The format of user data and how it is validated.
+\item[\refstepcounter{acnum} \actheacnum:] The format of profile data and how it is validated.
+\item[\refstepcounter{acnum} \actheacnum:] The format of trial data and how it is validated.
+\item[\refstepcounter{acnum} \actheacnum:] How trials are gathered from external, clinical trial repositories.
+\item[\refstepcounter{acnum} \actheacnum:] How trials are filtered after gathering trials from external, clinical trial repositories.
+\item[\refstepcounter{acnum} \actheacnum:] How email notifications are triggered and sent to users.
+\item[\refstepcounter{acnum} \actheacnum:] The format of the email templates.
+\item[\refstepcounter{acnum} \actheacnum:] The process of account creation.
+\item[\refstepcounter{acnum} \actheacnum:] The process of logging in to an account.
+\item[\refstepcounter{acnum} \actheacnum:] How the input data forms for user profiles are presented to the user.
+\item[\refstepcounter{acnum} \actheacnum:] How the registration forms will be presented to the user.
+\item[\refstepcounter{acnum} \actheacnum:] How the list user profiles are presented to the user.
+\item[\refstepcounter{acnum} \actheacnum:] How eligible trials are presented to the user.
+\item[\refstepcounter{acnum} \actheacnum:] The look/feel of general UI components, present on every page.
+\end{description}
+
+\subsection{Unlikely Changes} \label{SecUchange}
+
+The module design should be as general as possible. However, a general system is
+more complex. Sometimes this complexity is not necessary. Fixing some design
+decisions at the system architecture stage can simplify the software design. If
+these decision should later need to be changed, then many parts of the design
+will potentially need to be modified. Hence, it is not intended that these
+decisions will be changed.
+
+\begin{description}
+\item[\refstepcounter{ucnum} \uctheucnum:] The type of database used (type: relational).
+\item[\refstepcounter{ucnum} \uctheucnum:] The external repository for clinical trials (repository: clinicaltrials.gov).
+\item[\refstepcounter{ucnum} \uctheucnum:] The types of notifications sent to users (type: email).
+\item[\refstepcounter{ucnum} \uctheucnum:] Being able to create and search based on multiple profiles.
+\item[\refstepcounter{ucnum} \uctheucnum:] The device used to access the application (device: computer).
+\item[\refstepcounter{ucnum} \uctheucnum:] Cloud platform used to deploy the web application (platform: google cloud).
+\item[\refstepcounter{ucnum} \uctheucnum:] The operating system the application will run on (OS: linux).
+\end{description}
+
+\section{Module Hierarchy} \label{SecMH}
+
+This section provides an overview of the module design. Modules are summarized
+in a hierarchy decomposed by secrets in Figure \ref{FigMH}. The modules listed
+below, which are leaves in the hierarchy tree, are the modules that will
+actually be implemented.\\
+
+\noindent \textbf{Leaf modules:}
+\begin{description}
+\item [\refstepcounter{mnum} \mthemnum:] User data module
+\item [\refstepcounter{mnum} \mthemnum:] Patient info module
+\item [\refstepcounter{mnum} \mthemnum:] Trial data module
+\item [\refstepcounter{mnum} \mthemnum:] Trial fetching module
+\item [\refstepcounter{mnum} \mthemnum:] Trial filtering module
+\item [\refstepcounter{mnum} \mthemnum:] Notification system module
+\item [\refstepcounter{mnum} \mthemnum:] Email template module
+\item [\refstepcounter{mnum} \mthemnum:] Registration module
+\item [\refstepcounter{mnum} \mthemnum:] Login module
+\item [\refstepcounter{mnum} \mthemnum:] Data collection module
+\item [\refstepcounter{mnum} \mthemnum:] Registration visualization module
+\item [\refstepcounter{mnum} \mthemnum:] User profile module
+\item [\refstepcounter{mnum} \mthemnum:] Trial display module
+\item [\refstepcounter{mnum} \mthemnum:] Base UI module\\
+\end{description}
+\noindent \textbf{Non-Leaf modules:}
+\begin{description} 
+\item [\refstepcounter{mnum} \mthemnum:] Database hiding module
+\item [\refstepcounter{mnum} \mthemnum:] Concurrent execution hiding module
+\item [\refstepcounter{mnum} \mthemnum:] Visualization hiding module\\
+\end{description}
+
+\noindent \textbf{Module Hierarchy:}
+
+\begin{figure}[h]
+  \includegraphics[scale=0.45]{module_hierarchy.png}
+  \caption{The module hierarchy for REACH.}
+  \label{FigMH}
+\end{figure}
+
+
+\section{Connection Between Requirements and Design} \label{SecConnection}
+
+The design of the system is intended to satisfy the requirements developed in
+the SRS. In this stage, the system is decomposed into modules. The connection
+between requirements and modules is listed in Table~\ref{TblRT}.
+
+\section{Module Decomposition} \label{SecMD}
+
+Modules are decomposed according to the principle of ``information hiding''
+proposed by \citet{ParnasEtAl1984}. The \emph{Secrets} field in a module
+decomposition is a brief statement of the design decision hidden by the
+module. The \emph{Services} field specifies \emph{what} the module will do
+without documenting \emph{how} to do it. For each module, a suggestion for the
+implementing software is given under the \emph{Implemented By} title. If the
+entry is \emph{OS}, this means that the module is provided by the operating
+system or by standard programming language libraries.  \emph{\progname{}} means the
+module will be implemented by the \progname{} software.
+
+Only the leaf modules in the hierarchy have to be implemented. If a dash
+(\emph{--}) is shown, this means that the module is not a leaf and will not have
+to be implemented.
+
+\subsection{Hardware Hiding Modules}
+
+\subsubsection{Database Hiding Module (M15)}
+\begin{description}
+\item[Secrets:] How data is stored on the physical database machines.
+\item[Services:] Organizes and stores data to be used by the software system in an efficient and effective manner.
+\item[Implemented By:] -\\
+\end{description}
+
+\subsubsection{User Data Module (M1)}
+\begin{description}
+  \item[Secrets:] How user data is formatted, validated, and stored for future use by the system.
+  \item[Services:] Provides an interface/abstraction over all the user data that is currently available in the database, and any new data that needs to be stored.
+  \item[Implemented By:] REACH\\
+\end{description}
+
+\subsubsection{Patient Info Module (M2)}
+\begin{description}
+  \item[Secrets:] How patient information/profiles are formatted, validated, and stored for future use by the system.
+  \item[Services:] Provides an interface/abstraction over all the patient profiles that are currently available in the database, and any new profiles that need to be stored.
+  \item[Implemented By:] REACH\\
+\end{description}
+
+\subsubsection{Trial Data Module (M3)}
+\begin{description}
+  \item[Secrets:] How trial data is formatted, validated, and stored for future use by the system.
+  \item[Services:] Provides an interface/abstraction over all the trial data that is currently available in the database, and any new trial data that needs to be stored.
+  \item[Implemented By:] REACH\\
+\end{description}
+
+\subsection{Software Decision Module}
+
+\subsubsection{Concurrent Execution Hiding Module (M16)}
+\begin{description}
+  \item[Secrets:] How jobs/tasks are assigned to different threads of execution, in order to run concurrently.
+  \item[Services:] Allows the user to execute multiple tasks (can be methods, functions, etc..) concurrently.
+  \item[Implemented By:] - \\
+\end{description}
+
+\subsubsection{Trial Fetching Module (M4)}
+\begin{description}
+  \item[Secrets:] How the trial API is accessed, how trials are received and exported.
+  \item[Services:] Retrieves a set of trials stored on the ClinicalTrials.gov database.
+  \item[Implemented By:] REACH \\
+\end{description}
+
+\subsubsection{Trial Filtering Module (M5)}
+\begin{description}
+  \item[Secrets:] Trial export format, how trials are filtered and sorted, how distances are computed.
+  \item[Services:] Filters and sorts a set of trials from the Trial Fetching module.
+  \item[Implemented By:] REACH \\
+\end{description}
+
+\subsubsection{Email Notification Module (M6)}
+\begin{description}
+  \item[Secrets:] Format of the email notification, query to retrieve user data and new trials.
+  \item[Services:] Retrieves new trials from the database and sends and email notification to users that may be interested in them.
+  \item[Implemented By:] REACH  \\
+\end{description}
+
+\subsection{Behaviour-Hiding Module}
+
+\subsubsection{Visualization Hiding Module (M17)}
+\begin{description}
+\item[Secrets:] How program content is visualized.
+\item[Services:] Allows the user to interact with the REACH system via a user interface.
+\item[Implemented By:] -
+\end{description}
+
+\subsubsection{Email Template Module (M7)}
+\begin{description}
+\item[Secrets:] Format of the email template.
+\item[Services:] Provides the user with a template email to send to the trial coordinator.
+\item[Implemented By:] 
+\item[Type of Module:] Abstract Object \\
+\end{description}
+
+\subsubsection{Registration Module (M8)}
+\begin{description}
+\item[Secrets:] How user data is formatted, validated and stored, how the system creates new user profiles, how the system accesses external logon servers.
+\item[Services:] Provides the user with the ability to create a new user profile.
+\item[Implemented By:] -
+\item[Type of Module:] Abstract Object \\
+\end{description}
+
+\subsubsection{Login Module (M9)}
+\begin{description}
+\item[Secrets:] How user data is formatted, validated and stored, how the system creates new user profiles, how the system accesses external logon servers.
+\item[Services:] Provides the user with the ability to log into and access their user profile.
+\item[Implemented By:] -
+\item[Type of Module:] Abstract Object \\
+\end{description}
+
+\subsubsection{Data Collection Module (M10)}
+\begin{description}
+\item[Secrets:] How user data is formatted, validated and stored, how user input is collected.
+\item[Services:] Collects user data to be stored for future use in searching for trials.
+\item[Implemented By:] REACH
+\item[Type of Module:] Abstract Object \\
+\end{description}
+
+\subsubsection{Registration Visualization Module (M11)}
+\begin{description}
+\item[Secrets:] How the registration process is visualized.
+\item[Services:] Allows user to interact with the registration system via a user interface.
+\item[Implemented By:] -
+\item[Type of Module:] Abstract Object \\
+\end{description}
+
+\subsubsection{User Profile Module (M12)}
+\begin{description}
+\item[Secrets:] How user data is formatted, validated and stored.
+\item[Services:] Provides a model of a user profile, including their basic information and saved trials.
+\item[Implemented By:] REACH
+\item[Type of Module:] Abstract Object \\
+\end{description}
+
+\subsubsection{Trial Display Module (M13)}
+\begin{description}
+\item[Secrets:] How to visualize the trial data.
+\item[Services:] Provides a visual representation of the retrieved trials.
+\item[Implemented By:] REACH
+\item[Type of Module:]  Abstract Object \\
+\end{description}
+
+\subsubsection{Base UI Module (M14)}
+\begin{description}
+\item[Secrets:] How to visualize the system data, layout and style of the user interface
+\item[Services:] Provides the user with an interface through which they can interact with the system. Includes processes for displaying GUI elements and program related information, and for accepting user input.
+\item[Implemented By:] REACH
+\item[Type of Module:] Abstract Object \\
+\end{description}
+
+\section{Traceability Matrix} \label{SecTM}
+
+This section shows two traceability matrices: between the modules and the
+requirements and between the modules and the anticipated changes.
+
+% the table should use mref, the requirements should be named, use something
+% like fref
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.2\textwidth} p{0.6\textwidth}}
+\toprule
+\textbf{Req.} & \textbf{Modules}\\
+\midrule
+FR1, FR2 & M8, M11\\
+FR3, FR4, FR5 & M9, M11\\
+FR6 & M12, M14\\
+FR7 & M10, M14\\
+FR8 & M1, M2\\
+FR9 & M1, M2, M10\\
+FR10 & M7\\
+FR11 & M6\\
+FR12 & M14\\
+FR13, FR14 & M4, M5, M13, M14\\
+FR15 & M1, M2, M10\\
+FR16 & M1, M2, M12, M13, M14\\
+FR17 & M12, M14\\
+FR18 & M12, M14\\
+FR19 & M5, M12, M14\\
+FR20 & M13, M14\\
+FR21 & M1, M2, M5, M10\\
+\bottomrule
+\end{tabular}
+\caption{Trace Between Functional Requirements and Modules}
+\label{TblRT}
+\end{table}
+
+
+A few of the NFRs associated with this project are not directly related to the modules. 
+As such, while they are included in the traceability matrix, they are listed as impacted by all modules.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{p{0.2\textwidth} p{0.6\textwidth}}
+  \toprule
+  \textbf{Req.} & \textbf{Modules}\\
+  \midrule
+  NFR1 & M13, M14, M17\\
+  NFR2 & M7, M14, M17\\
+  NFR3 & M8, M12, M14\\
+  NFR4 & M12, M14\\
+  NFR5 & M14, M17\\
+  NFR6 & M4, M13, M16\\
+  NFR7 & M14, M15, M16\\
+  NFR8 & M10, M12, M14\\
+  NFR9 & M1, M3, M15\\
+  NFR10 & M1 - M17\\
+  NFR11 & M4, M5, M13\\
+  NFR12 & M11, M14\\
+  NFR13 & M14, M15, M16\\
+  NFR14 & M1 - M17\\
+  NFR15 & M1, M8, M9\\
+  NFR16 & M1 - M17\\
+  NFR17 & M14\\
+  NFR18 & M1, M3, M15\\
+  \bottomrule
+  \end{tabular}
+  \caption{Trace Between Non-Functional Requirements and Modules}
+  \label{TblRT}
+  \end{table}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{p{0.2\textwidth} p{0.6\textwidth}}
+\toprule
+\textbf{AC} & \textbf{Modules}\\
+\midrule
+AC1&M1\\
+AC2&M2\\
+AC3&M3\\
+AC4&M4\\
+AC5&M5\\
+AC6&M6\\
+AC7&M7\\ 
+AC8&M8\\
+AC9&M9\\
+AC10&M10\\
+AC11&M11\\
+AC12&M12\\
+AC13&M13\\
+AC14&M14\\
+\bottomrule
+\end{tabular}
+\caption{Trace Between Anticipated Changes and Modules}
+\label{TblACT}
+\end{table}
+
+\section{Use Hierarchy Between Modules} \label{SecUse}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{UsesHierarchy.png}
+\caption{Use hierarchy among modules}
+\label{FigUH}
+\end{figure}
+
+%\section*{References}
+
+\bibliographystyle {plainnat}
+\bibliography{../../../refs/References}
+
+\newpage{}
+
+\end{document}

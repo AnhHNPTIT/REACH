@@ -1,0 +1,920 @@
+{
+	"id": "9fb9d20a-c519-4513-975c-4ea07fc655b8",
+	"name": "REACH - TX2 - Kiểm thử API hồ sơ bệnh nhân",
+	"timestamp": "2026-11-27T13:57:24.120Z",
+	"collection_id": "30292945-de0eb937-3005-4b78-b176-0ef38b3331f9",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 40,
+	"totalFail": 2,
+	"results": [
+		{
+			"id": "1152138d-d38a-42fe-b3aa-8f8029252064",
+			"name": "Đăng ký người dùng A",
+			"url": "http://localhost:8000/register/",
+			"time": 310,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code là 200": true,
+				"Trả về access và refresh token": true
+			},
+			"testPassFailCounts": {
+				"Status code là 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Trả về access và refresh token": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				310
+			],
+			"allTests": [
+				{
+					"Status code là 200": true,
+					"Trả về access và refresh token": true
+				}
+			]
+		},
+		{
+			"id": "66876fea-3fc8-405b-ade9-15c69b0c3a9c",
+			"name": "Đăng ký người dùng B",
+			"url": "http://localhost:8000/register/",
+			"time": 288,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code là 200": true,
+				"Trả về access và refresh token": true
+			},
+			"testPassFailCounts": {
+				"Status code là 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Trả về access và refresh token": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				288
+			],
+			"allTests": [
+				{
+					"Status code là 200": true,
+					"Trả về access và refresh token": true
+				}
+			]
+		},
+		{
+			"id": "7fd090fc-d10d-447c-8321-fb656d96485f",
+			"name": "Đăng nhập người dùng A",
+			"url": "http://localhost:8000/token/",
+			"time": 257,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code là 200": true,
+				"Có access token": true
+			},
+			"testPassFailCounts": {
+				"Status code là 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Có access token": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				257
+			],
+			"allTests": [
+				{
+					"Status code là 200": true,
+					"Có access token": true
+				}
+			]
+		},
+		{
+			"id": "b4e2e87a-0acb-4daf-a3b6-65be9605dbc3",
+			"name": "Đăng nhập người dùng B",
+			"url": "http://localhost:8000/token/",
+			"time": 282,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code là 200": true,
+				"Có access token": true
+			},
+			"testPassFailCounts": {
+				"Status code là 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Có access token": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				282
+			],
+			"allTests": [
+				{
+					"Status code là 200": true,
+					"Có access token": true
+				}
+			]
+		},
+		{
+			"id": "8d1aa04b-44aa-459b-844c-325cb23cc6bc",
+			"name": "TC01 - Tạo hồ sơ với đầy đủ dữ liệu hợp lệ",
+			"url": "http://localhost:8000/patientinfo/",
+			"time": 41,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Status code là 201": true,
+				"Response đúng cấu trúc": true,
+				"Dữ liệu trả về khớp dữ liệu gửi": true
+			},
+			"testPassFailCounts": {
+				"Status code là 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response đúng cấu trúc": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Dữ liệu trả về khớp dữ liệu gửi": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				41
+			],
+			"allTests": [
+				{
+					"Status code là 201": true,
+					"Response đúng cấu trúc": true,
+					"Dữ liệu trả về khớp dữ liệu gửi": true
+				}
+			]
+		},
+		{
+			"id": "90b903e9-6b41-401b-8551-b4261e4e9ce1",
+			"name": "TC02 - Tạo hồ sơ chỉ với các trường bắt buộc",
+			"url": "http://localhost:8000/patientinfo/",
+			"time": 23,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Status code là 201": true,
+				"Trường tùy chọn nhận giá trị mặc định": true
+			},
+			"testPassFailCounts": {
+				"Status code là 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Trường tùy chọn nhận giá trị mặc định": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Status code là 201": true,
+					"Trường tùy chọn nhận giá trị mặc định": true
+				}
+			]
+		},
+		{
+			"id": "8cb43af2-d27c-4ac8-990f-4a1a6723d117",
+			"name": "TC03 - Thiếu trường date_of_birth",
+			"url": "http://localhost:8000/patientinfo/",
+			"time": 14,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code là 400": true,
+				"Response báo lỗi ở trường date_of_birth": true
+			},
+			"testPassFailCounts": {
+				"Status code là 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response báo lỗi ở trường date_of_birth": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				14
+			],
+			"allTests": [
+				{
+					"Status code là 400": true,
+					"Response báo lỗi ở trường date_of_birth": true
+				}
+			]
+		},
+		{
+			"id": "c33e5a6f-0638-478e-94d8-d49aa3123c67",
+			"name": "TC04 - Giới tính ngoài danh sách M, F, O",
+			"url": "http://localhost:8000/patientinfo/",
+			"time": 13,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code là 400": true,
+				"Response báo lỗi ở trường gender": true
+			},
+			"testPassFailCounts": {
+				"Status code là 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response báo lỗi ở trường gender": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Status code là 400": true,
+					"Response báo lỗi ở trường gender": true
+				}
+			]
+		},
+		{
+			"id": "557fe12a-2471-4a2d-8c60-b8b21853f45d",
+			"name": "TC05 - Ngày sinh sai định dạng",
+			"url": "http://localhost:8000/patientinfo/",
+			"time": 23,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Status code là 400": true,
+				"Response báo lỗi ở trường date_of_birth": true
+			},
+			"testPassFailCounts": {
+				"Status code là 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response báo lỗi ở trường date_of_birth": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Status code là 400": true,
+					"Response báo lỗi ở trường date_of_birth": true
+				}
+			]
+		},
+		{
+			"id": "1bc501f3-64dd-4215-aca1-277692baf882",
+			"name": "TC06 - Tạo hồ sơ khi không có token",
+			"url": "http://localhost:8000/patientinfo/",
+			"time": 17,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code là 401": true
+			},
+			"testPassFailCounts": {
+				"Status code là 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				17
+			],
+			"allTests": [
+				{
+					"Status code là 401": true
+				}
+			]
+		},
+		{
+			"id": "27f3c783-3f4d-40bd-8d34-7ea861b4679e",
+			"name": "TC07 - Ngày sinh ở tương lai",
+			"url": "http://localhost:8000/patientinfo/",
+			"time": 32,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Status code là 400": false
+			},
+			"testPassFailCounts": {
+				"Status code là 400": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				32
+			],
+			"allTests": [
+				{
+					"Status code là 400": false
+				}
+			]
+		},
+		{
+			"id": "952b6f48-ee5f-4048-b6b2-eebde792f14b",
+			"name": "TC08 - User A tạo hồ sơ gán cho User B",
+			"url": "http://localhost:8000/patientinfo/",
+			"time": 40,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Bị từ chối (400 hoặc 403)": false
+			},
+			"testPassFailCounts": {
+				"Bị từ chối (400 hoặc 403)": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				40
+			],
+			"allTests": [
+				{
+					"Bị từ chối (400 hoặc 403)": false
+				}
+			]
+		},
+		{
+			"id": "775ff5c8-4aea-4aa8-98ee-8b6a5bb7c06e",
+			"name": "TC09 - Lấy danh sách hồ sơ của chính mình",
+			"url": "http://localhost:8000/patientinfo/?user=2",
+			"time": 12,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code là 200": true,
+				"Response là mảng": true,
+				"Có hồ sơ vừa tạo": true,
+				"Chỉ chứa hồ sơ của User A": true
+			},
+			"testPassFailCounts": {
+				"Status code là 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response là mảng": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Có hồ sơ vừa tạo": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Chỉ chứa hồ sơ của User A": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12
+			],
+			"allTests": [
+				{
+					"Status code là 200": true,
+					"Response là mảng": true,
+					"Có hồ sơ vừa tạo": true,
+					"Chỉ chứa hồ sơ của User A": true
+				}
+			]
+		},
+		{
+			"id": "98c11959-1140-402b-9ac6-37c6699204dc",
+			"name": "TC10 - Lấy chi tiết một hồ sơ theo id",
+			"url": "http://localhost:8000/patientinfo/1/",
+			"time": 23,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Status code là 200": true,
+				"Đúng hồ sơ yêu cầu": true
+			},
+			"testPassFailCounts": {
+				"Status code là 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Đúng hồ sơ yêu cầu": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"Status code là 200": true,
+					"Đúng hồ sơ yêu cầu": true
+				}
+			]
+		},
+		{
+			"id": "bda2cfcc-a09f-46c4-adaa-bac35b024be2",
+			"name": "TC11 - Lấy danh sách khi không có token",
+			"url": "http://localhost:8000/patientinfo/",
+			"time": 13,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code là 401": true
+			},
+			"testPassFailCounts": {
+				"Status code là 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Status code là 401": true
+				}
+			]
+		},
+		{
+			"id": "0504aae2-8ca1-4c63-801c-81ab3ebeadda",
+			"name": "TC12 - Lấy danh sách với token không hợp lệ",
+			"url": "http://localhost:8000/patientinfo/",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code là 401": true,
+				"Mã lỗi token_not_valid": true
+			},
+			"testPassFailCounts": {
+				"Status code là 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Mã lỗi token_not_valid": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Status code là 401": true,
+					"Mã lỗi token_not_valid": true
+				}
+			]
+		},
+		{
+			"id": "29f0b8bd-9f81-4700-8833-46b1717a7c0d",
+			"name": "TC13 - User B xem hồ sơ của User A",
+			"url": "http://localhost:8000/patientinfo/1/",
+			"time": 28,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code là 404": true
+			},
+			"testPassFailCounts": {
+				"Status code là 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				28
+			],
+			"allTests": [
+				{
+					"Status code là 404": true
+				}
+			]
+		},
+		{
+			"id": "e1c471b7-88d4-49df-97d2-104678989177",
+			"name": "TC14 - Lấy hồ sơ có id không tồn tại",
+			"url": "http://localhost:8000/patientinfo/999999/",
+			"time": 25,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code là 404": true
+			},
+			"testPassFailCounts": {
+				"Status code là 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				25
+			],
+			"allTests": [
+				{
+					"Status code là 404": true
+				}
+			]
+		},
+		{
+			"id": "7df36852-14ab-4c3a-8e36-27a8a03a84ef",
+			"name": "TC15 - Xóa hồ sơ khi không có token",
+			"url": "http://localhost:8000/patientinfo/1/",
+			"time": 15,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Status code là 401": true
+			},
+			"testPassFailCounts": {
+				"Status code là 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				15
+			],
+			"allTests": [
+				{
+					"Status code là 401": true
+				}
+			]
+		},
+		{
+			"id": "dda0113b-8d34-409a-89e4-ea131f58144e",
+			"name": "TC16 - User B xóa hồ sơ của User A",
+			"url": "http://localhost:8000/patientinfo/1/",
+			"time": 22,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code là 404": true
+			},
+			"testPassFailCounts": {
+				"Status code là 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"Status code là 404": true
+				}
+			]
+		},
+		{
+			"id": "db7a7466-8bdf-43fe-a405-edd63ee5d6b5",
+			"name": "TC17 - Chủ sở hữu xóa hồ sơ",
+			"url": "http://localhost:8000/patientinfo/1/",
+			"time": 25,
+			"responseCode": {
+				"code": 204,
+				"name": "No Content"
+			},
+			"tests": {
+				"Status code là 204": true,
+				"Response body rỗng": true
+			},
+			"testPassFailCounts": {
+				"Status code là 204": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response body rỗng": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				25
+			],
+			"allTests": [
+				{
+					"Status code là 204": true,
+					"Response body rỗng": true
+				}
+			]
+		},
+		{
+			"id": "9c41f6fd-d8ae-40ea-ad0e-d5194e2c3642",
+			"name": "TC18 - Xem lại hồ sơ đã xóa",
+			"url": "http://localhost:8000/patientinfo/1/",
+			"time": 13,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code là 404": true
+			},
+			"testPassFailCounts": {
+				"Status code là 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Status code là 404": true
+				}
+			]
+		},
+		{
+			"id": "af5e9986-ddaa-449e-bbb8-340ffa4ee8c7",
+			"name": "TC19 - Xóa lại hồ sơ đã xóa",
+			"url": "http://localhost:8000/patientinfo/1/",
+			"time": 10,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Status code là 404": true
+			},
+			"testPassFailCounts": {
+				"Status code là 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Status code là 404": true
+				}
+			]
+		},
+		{
+			"id": "dbec2c4a-171a-42c0-8284-967ad27c039c",
+			"name": "Xóa hồ sơ phụ của TC02",
+			"url": "http://localhost:8000/patientinfo/2/",
+			"time": 49,
+			"responseCode": {
+				"code": 204,
+				"name": "No Content"
+			},
+			"tests": {
+				"Đã dọn dữ liệu thử": true
+			},
+			"testPassFailCounts": {
+				"Đã dọn dữ liệu thử": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				49
+			],
+			"allTests": [
+				{
+					"Đã dọn dữ liệu thử": true
+				}
+			]
+		},
+		{
+			"id": "4754db65-b367-45e9-8f3a-ba9a282155b7",
+			"name": "Xóa hồ sơ phụ của TC07",
+			"url": "http://localhost:8000/patientinfo/3/",
+			"time": 38,
+			"responseCode": {
+				"code": 204,
+				"name": "No Content"
+			},
+			"tests": {
+				"Đã dọn dữ liệu thử": true
+			},
+			"testPassFailCounts": {
+				"Đã dọn dữ liệu thử": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				38
+			],
+			"allTests": [
+				{
+					"Đã dọn dữ liệu thử": true
+				}
+			]
+		},
+		{
+			"id": "3448641a-28f1-4c60-ad78-c563cd472e97",
+			"name": "Xóa hồ sơ phụ của TC08",
+			"url": "http://localhost:8000/patientinfo/4/",
+			"time": 52,
+			"responseCode": {
+				"code": 204,
+				"name": "No Content"
+			},
+			"tests": {
+				"Đã dọn dữ liệu thử": true
+			},
+			"testPassFailCounts": {
+				"Đã dọn dữ liệu thử": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				52
+			],
+			"allTests": [
+				{
+					"Đã dọn dữ liệu thử": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 1680,
+	"collection": {
+		"requests": [
+			{
+				"id": "1152138d-d38a-42fe-b3aa-8f8029252064",
+				"method": "POST"
+			},
+			{
+				"id": "66876fea-3fc8-405b-ade9-15c69b0c3a9c",
+				"method": "POST"
+			},
+			{
+				"id": "7fd090fc-d10d-447c-8321-fb656d96485f",
+				"method": "POST"
+			},
+			{
+				"id": "b4e2e87a-0acb-4daf-a3b6-65be9605dbc3",
+				"method": "POST"
+			},
+			{
+				"id": "8d1aa04b-44aa-459b-844c-325cb23cc6bc",
+				"method": "POST"
+			},
+			{
+				"id": "90b903e9-6b41-401b-8551-b4261e4e9ce1",
+				"method": "POST"
+			},
+			{
+				"id": "8cb43af2-d27c-4ac8-990f-4a1a6723d117",
+				"method": "POST"
+			},
+			{
+				"id": "c33e5a6f-0638-478e-94d8-d49aa3123c67",
+				"method": "POST"
+			},
+			{
+				"id": "557fe12a-2471-4a2d-8c60-b8b21853f45d",
+				"method": "POST"
+			},
+			{
+				"id": "1bc501f3-64dd-4215-aca1-277692baf882",
+				"method": "POST"
+			},
+			{
+				"id": "27f3c783-3f4d-40bd-8d34-7ea861b4679e",
+				"method": "POST"
+			},
+			{
+				"id": "952b6f48-ee5f-4048-b6b2-eebde792f14b",
+				"method": "POST"
+			},
+			{
+				"id": "775ff5c8-4aea-4aa8-98ee-8b6a5bb7c06e",
+				"method": "GET"
+			},
+			{
+				"id": "98c11959-1140-402b-9ac6-37c6699204dc",
+				"method": "GET"
+			},
+			{
+				"id": "bda2cfcc-a09f-46c4-adaa-bac35b024be2",
+				"method": "GET"
+			},
+			{
+				"id": "0504aae2-8ca1-4c63-801c-81ab3ebeadda",
+				"method": "GET"
+			},
+			{
+				"id": "29f0b8bd-9f81-4700-8833-46b1717a7c0d",
+				"method": "GET"
+			},
+			{
+				"id": "e1c471b7-88d4-49df-97d2-104678989177",
+				"method": "GET"
+			},
+			{
+				"id": "7df36852-14ab-4c3a-8e36-27a8a03a84ef",
+				"method": "DELETE"
+			},
+			{
+				"id": "dda0113b-8d34-409a-89e4-ea131f58144e",
+				"method": "DELETE"
+			},
+			{
+				"id": "db7a7466-8bdf-43fe-a405-edd63ee5d6b5",
+				"method": "DELETE"
+			},
+			{
+				"id": "9c41f6fd-d8ae-40ea-ad0e-d5194e2c3642",
+				"method": "GET"
+			},
+			{
+				"id": "af5e9986-ddaa-449e-bbb8-340ffa4ee8c7",
+				"method": "DELETE"
+			},
+			{
+				"id": "dbec2c4a-171a-42c0-8284-967ad27c039c",
+				"method": "DELETE"
+			},
+			{
+				"id": "4754db65-b367-45e9-8f3a-ba9a282155b7",
+				"method": "DELETE"
+			},
+			{
+				"id": "3448641a-28f1-4c60-ad78-c563cd472e97",
+				"method": "DELETE"
+			}
+		]
+	}
+}
